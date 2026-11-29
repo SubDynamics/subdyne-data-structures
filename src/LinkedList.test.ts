@@ -62,4 +62,17 @@ describe('Linked List', () => {
     expect(testList.indexOf('dodecahedron')).toBe(2);
     expect(testList.indexOf('nincompoop')).toBe(-1);
   });
+
+  it('removes item by element', () => {
+    const testList = new LinkedList();
+
+    testList.push('antelope');
+    testList.push(23);
+    testList.push('dodecahedron');
+
+    expect(testList.remove(33)).toBe(undefined);
+    expect(testList.length).toBe(3);
+    expect(testList.remove(23)).toBe(23);
+    expect(testList.length).toBe(2);
+  });
 });

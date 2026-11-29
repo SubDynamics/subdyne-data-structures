@@ -16,6 +16,11 @@ export default class LinkedList<T> {
   constructor(equalsFn = defaultEquals) {
     this.equalsFn = equalsFn;
   }
+
+  public get length(): number {
+    return this.count;
+  }
+
   /**
    * If head is undefined, list is empty
    * @param element
@@ -130,5 +135,10 @@ export default class LinkedList<T> {
     }
 
     return -1;
+  }
+
+  public remove(element: T): T | undefined {
+    const index = this.indexOf(element);
+    return this.removeAt(index);
   }
 }
