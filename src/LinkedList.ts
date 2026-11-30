@@ -3,10 +3,12 @@ function defaultEquals<T>(a: T, b: T): boolean {
 }
 
 export class LinkedListNode<T> {
-  constructor(
-    public element: T,
-    public next?: LinkedListNode<T>
-  ) {}
+  public element: T;
+  public next?: LinkedListNode<T>;
+  constructor(element: T, next?: LinkedListNode<T>) {
+    this.element = element;
+    this.next = next;
+  }
 }
 
 export default class LinkedList<T> {
@@ -17,8 +19,16 @@ export default class LinkedList<T> {
     this.equalsFn = equalsFn;
   }
 
-  public get length(): number {
+  public get size(): number {
     return this.count;
+  }
+
+  public get isEmpty(): boolean {
+    return this.size === 0;
+  }
+
+  public get headNode(): LinkedListNode<T> | undefined {
+    return this.head;
   }
 
   /**
@@ -52,7 +62,7 @@ export default class LinkedList<T> {
    * @param indexToGet
    * @returns LinkedListNode or undefined
    */
-  public getElementAt(indexToGet: number) {
+  public getElementAt(indexToGet: number): LinkedListNode<T> | undefined {
     if (indexToGet >= 0 && indexToGet <= this.count) {
       let node = this.head;
 
@@ -96,7 +106,7 @@ export default class LinkedList<T> {
     return false;
   }
 
-  public removeAt(indexToRemove: number) {
+  public removeAt(indexToRemove: number): T | undefined {
     // check for out of bounds values
     if (indexToRemove >= 0 && indexToRemove < this.count) {
       // this.head implicitly defined if conditional passes,

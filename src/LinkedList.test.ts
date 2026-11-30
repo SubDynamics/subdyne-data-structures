@@ -1,3 +1,5 @@
+/* eslint-disable no-magic-numbers */
+
 import LinkedList, { LinkedListNode } from './LinkedList';
 import { describe, expect, it } from '@jest/globals';
 
@@ -71,8 +73,22 @@ describe('Linked List', () => {
     testList.push('dodecahedron');
 
     expect(testList.remove(33)).toBe(undefined);
-    expect(testList.length).toBe(3);
+    expect(testList.size).toBe(3);
     expect(testList.remove(23)).toBe(23);
-    expect(testList.length).toBe(2);
+    expect(testList.size).toBe(2);
+  });
+
+  it('checks size, isEmpty, and headNode', () => {
+    const testList = new LinkedList();
+
+    expect(testList.isEmpty).toBe(true);
+
+    testList.push('antelope');
+    testList.push(23);
+    testList.push('dodecahedron');
+
+    expect(testList.size).toBe(3);
+    expect(testList.isEmpty).toBe(false);
+    expect(testList.headNode?.element).toBe('antelope');
   });
 });

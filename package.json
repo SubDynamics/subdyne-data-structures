@@ -15,6 +15,7 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "lint": "eslint src",
     "test": "jest"
   },
   "devDependencies": {
@@ -28,6 +29,7 @@
     "jest": "^30.5.2",
     "prettier": "^3.10.1",
     "ts-jest": "^29.4.15",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
   }
 }
