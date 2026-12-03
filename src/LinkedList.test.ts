@@ -91,4 +91,14 @@ describe('Linked List', () => {
     expect(testList.isEmpty).toBe(false);
     expect(testList.headNode?.element).toBe('antelope');
   });
+
+  it('outputs LinkedList to a string', () => {
+    const testList = new LinkedList();
+
+    testList.push('antelope');
+    testList.push(23);
+    testList.push('dodecahedron');
+
+    expect(testList.toString()).toBe('antelope,23,dodecahedron');
+  });
 });

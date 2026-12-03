@@ -151,4 +151,21 @@ export default class LinkedList<T> {
     const index = this.indexOf(element);
     return this.removeAt(index);
   }
+
+  public toString(): string {
+    // this also asserts this.head value for objString and current
+    if (this.head === undefined) {
+      return '';
+    }
+
+    let objString = `${this.head.element}`;
+    let current = this.head.next;
+
+    for (let i = 1; i < this.size && current !== null; i++) {
+      objString = `${objString},${current?.element}`;
+      current = current?.next;
+    }
+
+    return objString;
+  }
 }
