@@ -1,6 +1,4 @@
-function defaultEquals<T>(a: T, b: T): boolean {
-  return a === b;
-}
+import { defaultEquals } from './util';
 
 export class LinkedListNode<T> {
   public element: T;
