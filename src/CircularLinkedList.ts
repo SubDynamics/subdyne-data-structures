@@ -1,8 +1,34 @@
-import LinkedList from './LinkedList';
+import LinkedList, { LinkedListNode } from './LinkedList';
 import { defaultEquals } from './util';
 
 export class CircularLinkedList<T> extends LinkedList<T> {
   constructor(equalsFn = defaultEquals) {
     super(equalsFn);
+  }
+
+  public insertAt(elementToAdd: T, elementIndex: number): boolean {
+    if (elementIndex >= 0 && elementIndex <= this.count) {
+      const node = new LinkedListNode(elementToAdd);
+      let current = this.head;
+      if (elementIndex === 0) {
+        if (this.head === undefined) {
+          this.head = node;
+          node.next = this.head;
+        } else {
+          node.next = current;
+          current = this.getElementAt(this.size);
+          // repeated, can optimize
+          this.head = node;
+          if (current) current.next = this.head;
+        }
+      } else {
+        const previous = this.getElementAt(elementIndex - 1);
+        node.next = previous?.next;
+        if (previous) previous.next = node;
+      }
+      this.count++;
+      return true;
+    }
+    return false;
   }
 }
