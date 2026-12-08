@@ -31,4 +31,29 @@ export class CircularLinkedList<T> extends LinkedList<T> {
     }
     return false;
   }
+
+  public removeAt(indexToRemove: number): T | undefined {
+    if (indexToRemove >= 0 && indexToRemove < this.count) {
+      let current = this.head;
+      if (indexToRemove === 0) {
+        if (this.size === 1) {
+          this.head = undefined;
+        } else {
+          const removed = this.head;
+          current = this.getElementAt(this.size);
+          this.head = this.head?.next;
+          if (current) current.next = this.head;
+          current = removed;
+        }
+      } else {
+        // no need to update last element for circular list
+        const previous = this.getElementAt(indexToRemove - 1);
+        current = previous?.next;
+        if (previous) previous.next = current?.next;
+      }
+      this.count--;
+      return current?.element;
+    }
+    return undefined;
+  }
 }
