@@ -80,7 +80,7 @@ export default class LinkedList<T> {
    * @param elementIndex
    * @returns boolean. true if successfull
    */
-  public insertAt(elementToAdd: T, elementIndex: number): boolean {
+  public insert(elementToAdd: T, elementIndex: number): boolean {
     if (elementIndex >= 0 && elementIndex <= this.count) {
       const node = new LinkedListNode(elementToAdd);
 

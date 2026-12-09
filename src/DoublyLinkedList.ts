@@ -26,7 +26,7 @@ export class DoublyLinkedList<T> extends LinkedList<T> {
    * NEED TO OVERRIDE PUSH TO MAKE DOUBLYNODES. Pass as function arg?
    */
 
-  public insertAt(elementToAdd: T, insertionIndex: number): boolean {
+  public insert(elementToAdd: T, insertionIndex: number): boolean {
     if (insertionIndex >= 0 && insertionIndex <= this.count) {
       const newNode = new DoublyNode(elementToAdd);
       let current = this.head;

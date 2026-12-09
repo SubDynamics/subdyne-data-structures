@@ -11,7 +11,7 @@ describe('Circular Linked List', () => {
     testList.push(23);
     testList.push('dodecahedron');
 
-    testList.insertAt('76', 1);
+    testList.insert('76', 1);
 
     expect(testList.getElementAt(0)?.element).toBe('antelope');
     expect(testList.getElementAt(1)?.element).toBe('76');
@@ -22,9 +22,9 @@ describe('Circular Linked List', () => {
   it('removes elements from a Circular Linked List', () => {
     const testList = new CircularLinkedList();
 
-    testList.insertAt('antelope', 0);
-    testList.insertAt(23, 1);
-    testList.insertAt('dodecahedron', 2);
+    testList.insert('antelope', 0);
+    testList.insert(23, 1);
+    testList.insert('dodecahedron', 2);
 
     expect(testList.removeAt(1)).toBe(23);
     expect(testList.removeAt(1)).toBe('dodecahedron');

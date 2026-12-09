@@ -6,7 +6,7 @@ export class CircularLinkedList<T> extends LinkedList<T> {
     super(equalsFn);
   }
 
-  public insertAt(elementToAdd: T, elementIndex: number): boolean {
+  public insert(elementToAdd: T, elementIndex: number): boolean {
     if (elementIndex >= 0 && elementIndex <= this.count) {
       const node = new LinkedListNode(elementToAdd);
       let current = this.head;
@@ -40,6 +40,7 @@ export class CircularLinkedList<T> extends LinkedList<T> {
           this.head = undefined;
         } else {
           const removed = this.head;
+          // gets last element to link back to first
           current = this.getElementAt(this.size);
           this.head = this.head?.next;
           if (current) current.next = this.head;

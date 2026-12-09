@@ -14,9 +14,9 @@ describe('DoublyLinked List', () => {
   it('inserts elements at indexes to a Doubly Linked List', () => {
     const testList = new DoublyLinkedList();
 
-    expect(testList.insertAt('dodecahedron', 0)).toBe(true);
-    expect(testList.insertAt('antelope', 0)).toBe(true);
-    testList.insertAt(23, 1);
+    expect(testList.insert('dodecahedron', 0)).toBe(true);
+    expect(testList.insert('antelope', 0)).toBe(true);
+    testList.insert(23, 1);
 
     expect(testList.getElementAt(0)?.element).toBe('antelope');
     expect(testList.getElementAt(1)?.element).toBe(23);
@@ -26,9 +26,9 @@ describe('DoublyLinked List', () => {
   it('removes elements from a Doubly Linked List', () => {
     const testList = new DoublyLinkedList();
 
-    testList.insertAt('antelope', 0);
-    testList.insertAt(23, 1);
-    testList.insertAt('dodecahedron', 2);
+    testList.insert('antelope', 0);
+    testList.insert(23, 1);
+    testList.insert('dodecahedron', 2);
 
     expect(testList.removeAt(1)).toBe(23);
     expect(testList.removeAt(1)).toBe('dodecahedron');
